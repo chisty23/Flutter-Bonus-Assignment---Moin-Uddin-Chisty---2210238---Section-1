@@ -1,6 +1,3 @@
-import 'dart:ffi';
-
-import 'package:aut_cse464_class_project/provider/student_management_provider.dart';
 import 'package:aut_cse464_class_project/screens/add_students_page.dart';
 import 'package:aut_cse464_class_project/screens/counter_page.dart';
 import 'package:aut_cse464_class_project/screens/student_list_page.dart';
@@ -17,7 +14,6 @@ class MainAppHome extends StatefulWidget {
 }
 
 class _MainAppHomeState extends State<MainAppHome> {
-  
   void goToCounterPage() {
     Navigator.of(context).push(
       // -> Getting my navigation. stack
@@ -49,7 +45,7 @@ class _MainAppHomeState extends State<MainAppHome> {
         foregroundColor: Colors.white,
       ),
 
-      drawer: CustomDrawer(),
+      drawer: const CustomDrawer(),
 
       floatingActionButton: FloatingActionButton(
         onPressed: () {
@@ -86,7 +82,7 @@ class _MainAppHomeState extends State<MainAppHome> {
                 ),
                 Text(
                   "This is a simple record keeping app of all the students in this cource",
-                  style: TextStyle(color: Colors.white.withOpacity(0.8)),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.8)),
                 ),
 
                 Spacer(),
@@ -94,8 +90,8 @@ class _MainAppHomeState extends State<MainAppHome> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    InfoWidget(icon: Icons.people, title: "30 Students"),
-                    InfoWidget(icon: Icons.present_to_all, title: "8 Present"),
+                    InfoWidget(icon: Icons.people, title: "Student Records"),
+                    InfoWidget(icon: Icons.cloud_done, title: "Firebase Live"),
                   ],
                 ),
               ],
@@ -163,6 +159,5 @@ class _MainAppHomeState extends State<MainAppHome> {
         ],
       ),
     );
-    ;
   }
 }

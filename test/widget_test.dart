@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:aut_cse464_class_project/models/student_model.dart';
+import 'package:aut_cse464_class_project/screens/add_students_page.dart';
+import 'package:aut_cse464_class_project/widgets/student_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aut_cse464_class_project/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('add student form validates required fields', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: AddStudentsPage()));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.tap(find.text('Save Student'));
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('Name is required'), findsOneWidget);
+    expect(find.text('Enter a valid 7-digit ID'), findsOneWidget);
+    expect(find.text('Enter a valid CGPA'), findsOneWidget);
+    expect(find.text('Department is required'), findsOneWidget);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('student card displays all student fields', (
+    WidgetTester tester,
+  ) async {
+    const student = StudentModel(
+      id: 1234567,
+      name: 'Sample Student',
+      department: 'CSE',
+      cgpa: 3.75,
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: StudentCard(student: student))),
+    );
+
+    expect(find.text('Sample Student'), findsOneWidget);
+    expect(
+      find.text('ID: 1234567\nDepartment: CSE\nCGPA: 3.75'),
+      findsOneWidget,
+    );
   });
 }

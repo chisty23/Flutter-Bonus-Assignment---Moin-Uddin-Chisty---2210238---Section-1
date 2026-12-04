@@ -6,12 +6,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-void main() async{
-
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-);
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const IUBApp());
 }
@@ -23,7 +20,9 @@ class IUBApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => StudentManagementProvider()),
+        ChangeNotifierProvider(
+          create: (context) => StudentManagementProvider(),
+        ),
         ChangeNotifierProvider(create: (context) => CounterProvider()),
       ],
       child: MaterialApp(
@@ -32,11 +31,8 @@ class IUBApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.pink),
           primaryColor: Colors.pink,
         ),
-        home: MainAppHome(),
+        home: const MainAppHome(),
       ),
     );
   }
 }
-
-
-
